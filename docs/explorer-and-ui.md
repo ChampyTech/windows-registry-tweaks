@@ -10,12 +10,12 @@ Displays filename extensions (such as `.txt`, `.exe`, `.jpg`) for known file typ
 
 **Enable:**
 ```cmd
-reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v HideFileExt /t REG_DWORD /d 0 /f && taskkill /f /im explorer.exe && start explorer.exe
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v HideFileExt /t REG_DWORD /d 0 /f
 ```
 
 **Disable:**
 ```cmd
-reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v HideFileExt /t REG_DWORD /d 1 /f && taskkill /f /im explorer.exe && start explorer.exe
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v HideFileExt /t REG_DWORD /d 1 /f
 ```
 
 ## Show Hidden Files and Folders
@@ -24,12 +24,12 @@ Makes hidden files and folders visible inside File Explorer.
 
 **Enable:**
 ```cmd
-reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v Hidden /t REG_DWORD /d 1 /f && taskkill /f /im explorer.exe && start explorer.exe
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v Hidden /t REG_DWORD /d 1 /f
 ```
 
 **Disable:**
 ```cmd
-reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v Hidden /t REG_DWORD /d 2 /f && taskkill /f /im explorer.exe && start explorer.exe
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v Hidden /t REG_DWORD /d 2 /f
 ```
 
 ## Disable Snap Assist Flyout on Layout Hover
