@@ -45,3 +45,17 @@ reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v En
 ```cmd
 reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v EnableSnapAssistFlyout /t REG_DWORD /d 1 /f
 ```
+
+## Mouse Hover Time (250 ms)
+
+Reduces the time Windows waits before triggering hover effects and tooltips when you rest the cursor over an item.
+
+**Enable:**
+```cmd
+reg add "HKCU\Control Panel\Mouse" /v MouseHoverTime /t REG_SZ /d 250 /f
+```
+
+**Disable:**
+```cmd
+reg add "HKCU\Control Panel\Mouse" /v MouseHoverTime /t REG_SZ /d 400 /f
+```
