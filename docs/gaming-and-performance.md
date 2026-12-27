@@ -59,3 +59,31 @@ reg add "HKCU\Control Panel\Mouse" /v MouseSpeed /t REG_SZ /d "0" /f && reg add 
 ```cmd
 reg add "HKCU\Control Panel\Mouse" /v MouseSpeed /t REG_SZ /d "1" /f && reg add "HKCU\Control Panel\Mouse" /v MouseThreshold1 /t REG_SZ /d "6" /f && reg add "HKCU\Control Panel\Mouse" /v MouseThreshold2 /t REG_SZ /d "10" /f
 ```
+
+## Remove Startup App Delay
+
+Removes the built-in Windows delay before launching startup applications after you sign in.
+
+**Enable:**
+```cmd
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize" /v StartupDelayInMSec /t REG_DWORD /d 1 /f & reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize" /v WaitForIdleState /t REG_DWORD /d 0 /f
+```
+
+**Disable:**
+```cmd
+reg delete "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize" /v StartupDelayInMSec /f & reg delete "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize" /v WaitForIdleState /f
+```
+
+## Disable Power Throttling (Desktops Only)
+
+Prevents Windows from throttling CPU power for background applications. Recommended for desktop PCs only. Run Command Prompt as administrator for this tweak.
+
+**Enable:**
+```cmd
+reg add "HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling" /v PowerThrottlingOff /t REG_DWORD /d 1 /f
+```
+
+**Disable:**
+```cmd
+reg delete "HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling" /v PowerThrottlingOff /f
+```
